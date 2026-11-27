@@ -279,6 +279,7 @@ def search():
         searchname = request.form.get("product_name", "").strip()
 
         # 현재 매장의 상품만 검색한다.
+        ###dsadasdas
         for product in current_shop["products"]:
             if searchname == product[0]:
                 result = {
