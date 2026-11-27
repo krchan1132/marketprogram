@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>상품 구매</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        .container {
+            width: 500px;
+            margin: 60px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #3498db;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #eee;
+            border-radius: 8px;
+        }
+
+        .price {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛒 상품 구매</h1>
+
+    <form action="/buy" method="POST">
+
+        <input
+            type="text"
+            name="product_name"
+            placeholder="상품명을 입력하세요"
+            required
+        >
+
+        <input
+            type="number"
+            name="quantity"
+            placeholder="수량을 입력하세요"
+            min="1"
+            required
+        >
+
+        <button type="submit">
+            장바구니에 담기
+        </button>
+
+    </form>
+
+
+    {% if message %}
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+    {% endif %}
+
+
+    {% if cart %}
+
+        <h2>장바구니</h2>
+
+        {% for item in cart %}
+
+            <p>
+                {{ item.name }}
+                × {{ item.quantity }}
+                =
+                {{ item.price }}원
+            </p>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <div class="price">
+        총액: {{ totalprice }}원
+    </div>
+
+    <button onclick="buybutton()">
+        결제
+    </button>
+
+
+    <a class="back" href="/">
+        메인 화면으로 돌아가기
+    </a>
+
+</div>
+
+</body>
+
+<script>
+
+function buybutton() {
+
+    let result = confirm("결제하시겠습니까?");
+
+    if (result) {
+
+        // Flask의 /checkout으로 결제 요청
+        fetch("/checkout", {
+            method: "POST"
+        })
+        .then(response => {
+
+            if (response.redirected) {
+                window.location.href = response.url;
+            }
+
+        });
+
+        alert("결제가 완료되었습니다.");
+
+    }
+    else {
+
+        alert("결제가 취소되었습니다.");
+
+    }
+
+}
+
+</script>
+
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ shop.name }} - 상품 관리 시스템</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        header {
+            background-color: #222;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+
+            gap: 40px;
+
+            position: relative;
+        }
+
+
+        /* 구매 / 검색 */
+
+        .menu > a {
+            height: 200px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            margin-top: 15px;
+
+            background-color: white;
+
+            border-radius: 15px;
+
+            text-decoration: none;
+
+            color: #222;
+
+            font-size: 22px;
+            font-weight: bold;
+
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            transform: translateY(-5px);
+
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+
+        /* 등록 / 제거 / 로그아웃 */
+
+        .under {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            margin-top: 10px;
+        }
+
+        .under a {
+            width: 120px;
+            height: 50px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background-color: white;
+
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            color: #222;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+
+        /* 버튼 왼쪽 파란색 선 */
+
+        .buy {
+            border: 3px solid whitesmoke;
+            border-left: 8px solid #3498db;
+        }
+
+        .search {
+            border: 3px solid whitesmoke;
+            border-left: 8px solid #3498db;
+        }
+
+        .register {
+            border: 3px solid whitesmoke;
+            border-left: 8px solid #3498db;
+        }
+
+        .remove {
+            border: 3px solid whitesmoke;
+            border-left: 8px solid #3498db;
+        }
+
+        .logout {
+            border: 3px solid whitesmoke;
+            border-left: 8px solid #3498db;
+        }
+
+
+        /* 상품 목록 */
+
+        .products {
+            margin-top: 40px;
+
+            background-color: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .products h2 {
+            margin-top: 0;
+        }
+
+        .products ul {
+            padding-left: 25px;
+        }
+
+        .products li {
+            margin-bottom: 10px;
+        }
+
+
+        /* 매장 정보 */
+
+        .shop-info {
+            text-align: center;
+
+            margin-bottom: 30px;
+
+            color: #555;
+        }
+
+
+        footer {
+            text-align: center;
+
+            margin-top: 50px;
+
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>{{ shop.name }}</h1>
+
+    <p>상품 관리 시스템</p>
+
+</header>
+
+
+<main>
+
+    <div class="shop-info">
+
+        <p>
+            매장 ID: {{ shop.id }}
+        </p>
+
+        <p>
+            원하는 기능을 선택하세요.
+        </p>
+
+    </div>
+
+
+    <div class="menu">
+
+        <!-- 상품 구매 -->
+
+        <a href="/buy" class="buy">
+            🛒 상품 구매
+        </a>
+
+
+        <!-- 상품 검색 -->
+
+        <a href="/search" class="search">
+            🔎 상품 검색
+        </a>
+
+
+        <!-- 상품 등록 / 제거 / 로그아웃 -->
+
+        <div class="under">
+
+            <a href="/product_register" class="register">
+                📦 상품 등록
+            </a>
+
+            <a href="/remove" class="remove">
+                🗑️ 상품 제거
+            </a>
+
+            <a href="/logout" class="logout">
+                🚪 로그아웃
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- 등록된 상품 -->
+
+    <div class="products">
+
+        <h2>📦 등록된 상품</h2>
+
+        {% if products %}
+
+            <ul>
+
+                {% for product in products %}
+
+                    <li>
+
+                        상품명: {{ product[0] }}
+                        |
+                        종류: {{ product[1] }}
+                        |
+                        선반: {{ product[2] }}
+                        |
+                        재고: {{ product[3] }}
+                        |
+                        가격: {{ product[4] }}원
+
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>
+                등록된 상품이 없습니다.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    {{ shop.name }} 상품 관리 프로그램
+
+</footer>
+
+</body>
+
+</html>

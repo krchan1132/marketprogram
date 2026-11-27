@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>상품 등록</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .container {
+            width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #3498db;
+            color: white;
+            font-size: 16px;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eee;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📦 상품 등록</h1>
+
+    <form action="/product_register" method="POST">
+
+        <label>상품명</label>
+        <input type="text" name="name" required>
+
+        <label>상품 구분</label>
+        <input type="text" name="category" required>
+
+        <label>진열대 번호</label>
+        <input type="number" name="shelf" min="1" required>
+
+        <label>수량</label>
+        <input type="number" name="stock" min="0" required>
+
+        <label>가격</label>
+        <input type="number" name="price" min="0" required>
+
+        <button type="submit">
+            상품 등록
+        </button>
+
+    </form>
+
+    {% if message %}
+        <div class="message">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <a class="back" href="/">
+        메인 화면
+    </a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마트 상품 관리 시스템</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        header {
+            background-color: #222;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        header p {
+            margin: 0;
+            color: #ddd;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .info {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .info h2 {
+            margin: 0 0 10px;
+        }
+
+        .info p {
+            margin: 0;
+            color: #666;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .menu a {
+            min-height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #222;
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.2s;
+            border: 3px solid whitesmoke;
+            border-left: 8px solid #3498db;
+        }
+
+        .menu a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        .account {
+            margin-top: 25px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .account a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 140px;
+            height: 50px;
+            background-color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #222;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .register {
+            border-left: 7px solid #2ecc71;
+        }
+
+        .login {
+            border-left: 7px solid #3498db;
+        }
+
+        footer {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: #777;
+        }
+
+        @media (max-width: 700px) {
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            .account {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>마트 상품 관리 시스템</h1>
+    <p>매장별로 상품, 가격, 재고가 독립적으로 관리됩니다.</p>
+</header>
+
+<main>
+
+    <div class="info">
+        <h2>매장 관리 프로그램</h2>
+        <p>
+            먼저 매장을 등록하거나 기존 매장으로 로그인하세요.
+            로그인 후 해당 매장의 상품만 관리할 수 있습니다.
+        </p>
+    </div>
+
+    <div class="menu">
+        <a href="/register" class="register">
+            🏢 매장 등록
+        </a>
+
+        <a href="/login" class="login">
+            🔐 매장 로그인
+        </a>
+    </div>
+
+    <div class="account">
+        <a href="/register" class="register">새 매장 만들기</a>
+        <a href="/login" class="login">기존 매장 로그인</a>
+    </div>
+
+</main>
+
+<footer>
+    상품 관리 프로그램
+</footer>
+
+</body>
+</html>
